@@ -17,8 +17,16 @@ Reference for writing and reviewing prose, headings, and UI copy across ScanGov 
 - ~~"Data is encrypted by the site."~~ → "The site encrypts data."
 - ~~"Issues were found on 12 pages."~~ → "We found issues on 12 pages."
 
+**Plain verbs and common words.** State the fact with "is," "are," or "has." Don't describe how something moves, acts, or feels when you only mean what it is.
+- ~~"Most arrive as scans."~~ → "Most are scans."
+- ~~"The problems come from the site's design."~~ → "The problems are in the site's design."
+- ~~"Links with no name for a screen reader to say."~~ → "Links with no name."
+- "kind" → "type," in headings, tables, and prose
+- ~~"The rule covers your documents."~~ → "The rule applies to your documents."
+
 **Second person.** Address the reader as "you," not "the user" or "one."
 - ~~"Users can export their results."~~ → "You can export your results."
+- Exception: a report about one organization (reports.scangov.com) names it. ~~"Your website"~~ → "Jones County's website"
 
 **Contractions are fine.** Plain language favors them for readability ("it's," "don't," "you'll"). This isn't a sign of informality — don't flag it.
 
@@ -111,6 +119,8 @@ If the feature is about comparing groups (rankings), name the groups as data ("f
 
 - Passive voice: ~~"Alt text should be added to images."~~ → "Add alt text to images."
 - Government-specific references outside government-specific content: ~~"Citizens rely on government websites for services."~~ → "People rely on digital services." ~~"See how your state or agency compares."~~ → "Track your progress."
+- A colorful verb where a plain one works: ~~"Most arrive as scans."~~ → "Most are scans."
+- A description that states a deadline or sells ScanGov: ~~"We found three risks, and ways to fix each one."~~ → "Learn about the accessibility of the website, the risks, and a solution." (say what the reader gets)
 - Title case headings: ~~"Getting Started With ScanGov"~~ → "Getting started with ScanGov"
 - Missing Oxford comma: ~~"Scan, review and fix."~~ → "Scan, review, and fix."
 - Undefined acronym on first use: ~~"Check your CWV score."~~ → "Check your Core Web Vitals (CWV) score."
