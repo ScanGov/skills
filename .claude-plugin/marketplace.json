@@ -12,7 +12,7 @@
     {
       "name": "ui-components",
       "source": "./ui-components",
-      "description": "Rules for the shared UI components used across ScanGov sites, starting with buttons."
+      "description": "Rules for the shared UI components used across ScanGov sites: buttons and messages."
     }
   ]
 }
