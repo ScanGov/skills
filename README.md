@@ -20,3 +20,4 @@ Claude Code plugin marketplace for skills shared across ScanGov's repos.
   - `feature-announcement` — how to reflect a shipped or changed feature on scangov.com (the features listing and a news post).
 - **ui-components** — rules for the shared UI components used across ScanGov sites:
   - `buttons` — the two button styles, when to use each, labels, icons, and what is not a button. Use it whenever a button, form submit or call to action is added or changed, so one-off styles are not created.
+  - `messages` — the one way to show errors, confirmations, warnings, progress, empty states and confirm steps: the nine message types, when to add a message, the shared `messages.json` catalog, plain-language wording, no messages in URLs, and the deploy-blocking message lint.

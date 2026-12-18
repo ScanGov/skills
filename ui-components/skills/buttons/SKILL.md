@@ -81,7 +81,7 @@ Page and document actions (Edit, Copy link, Copy, Download, Print, Share, Rescan
 - Keep the text on an action when: it stands alone, it is consequential (Reset, Delete, Remove), its icon is not familiar, or it is the primary action in a form. Icon-only fits a toolbar of repeated actions with familiar icons.
 - One icon per function: Edit `fa-pen`, Copy link `fa-link`, Copy `fa-copy`, Download `fa-download`, Print `fa-print`, Share `fa-share-from-square`, Rescan `fa-arrows-rotate`, Reset `fa-rotate-left`, Back `fa-arrow-left`.
 - "Copy link", not "Link". Copy is one menu (Text, Markdown). Download is one menu (HTML, JSON, Markdown, Text, Word). A format that does not apply is left out: formats that need a document are removed when the page has none, a menu with one format becomes a single button, and a menu with none is removed. Site formats (CSV, PDF) are added with `window.sgActions.register`.
-- Messages, the same everywhere: an instant action shows a check in the button for 2 seconds and a live region announces it ("Link copied", "Markdown copied", "Downloaded {file}"). A failure shows a toast with text. A long action (rescan, generate) is disabled with a spinner while it runs, then a toast says what happened. Do not use an alert box or a text line for these. Use `window.sgActions.succeed`, `fail`, `setState` and `announce` from JS-built buttons.
+- Messages after an action (the check in the button, toasts, errors, confirm steps) follow the `messages` skill. Use `window.sgActions.succeed`, `fail`, `setState` and `announce` from JS-built buttons.
 - Buttons built in JavaScript use the same markup: two icons in the button (the action and a hidden check, plus a hidden spinner when it can be busy), in that order.
 
 ```html
@@ -182,7 +182,7 @@ grep -rnE 'class="[^"]*\bbtn\b' <changed files>
 
 - [ ] Every `btn` is `btn-primary` or `btn-outline-primary`, with `btn-sm` only where the rules above allow it, and one size per group.
 - [ ] Buttons side by side are in `d-flex gap-2`.
-- [ ] Page actions come from the action-buttons include, are icon-only with `aria-label` and `title`, and use the shared messages. `check-sync` flags an icon-only button with no `aria-label`.
+- [ ] Page actions come from the action-buttons include, are icon-only with `aria-label` and `title`, and show their results with the `messages` skill. `check-sync` flags an icon-only button with no `aria-label`.
 - [ ] The call-to-action band copies with `data-action="copy-page-link"` and `data-action="copy-page"`, not its own script.
 - [ ] One primary per view, first in the group.
 - [ ] `<a>` goes somewhere, `<button>` does something, and a form submit is `type="submit"`.
