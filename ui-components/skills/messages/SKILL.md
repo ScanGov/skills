@@ -55,7 +55,7 @@ One icon per severity. Always `aria-hidden="true"`. Never an emoji. Never a play
 | warning | `alert-warning` | `fa-triangle-exclamation` |
 | danger | `alert-danger`, `text-bg-danger` | `fa-circle-xmark` |
 
-Every spinner is the CD icon, `fa-solid fa-compact-disc fa-spin`: in a busy button, a progress alert, or a region that is loading. Never `spinner-border`, `fa-spinner`, or any other icon with `fa-spin`. A spinner on its own sits in `role="status"` with a visually hidden label ("Loading..."); one in a button or an alert is `aria-hidden`, because the label or the words say what is happening.
+Every spinner is the compact disc (CD) icon, `fa-solid fa-compact-disc fa-spin`: in a busy button, a progress alert, or a region that is loading. Never `spinner-border`, `fa-spinner`, or any other icon with `fa-spin`. A spinner on its own sits in `role="status"` with a visually hidden label ("Loading..."); one in a button or an alert is `aria-hidden`, because the label or the words say what is happening.
 
 The one exception: a scan `state` message built from `status.json` keeps its status icon (redirect, blocked), because it names a specific state.
 
@@ -103,11 +103,11 @@ Build messages with these, never by hand-writing alert or toast markup. Each one
 
 - Nunjucks: `{% set msgKey = "search.results.empty" %}{% set msgVars = { term: q } %}{% include "message.html" %}`. Also takes `msgClass`, `msgId`, `msgLive` and `msgAction`. Needs `message-words.html`.
 - my.scangov.com server: `message(key, vars)` from `src/shared/message.mjs` returns the HTML.
-- Browser: load `public/js/messages.js` before `action-buttons.js`. `sgActions.say(key, vars, button)` shows an `instant` or a `toast`, as the entry says. `sgMessages.render(key, vars, { className, id, live })` builds a page, state, empty or progress alert; the caller places it and focuses it when it is an error. `sgMessages.text(key, vars)` gives the words alone. `succeed`, `fail`, `setState` and `announce` stay for the button states.
+- Browser: load `public/js/messages.js` before `action-buttons.js`. `sgActions.say(key, vars, button)` shows an `instant` or a `toast`, as the entry says. `sgMessages.render(key, vars, { className, id, live })` builds a page, state, empty, or progress alert; the caller places it and focuses it when it is an error. `sgMessages.text(key, vars)` gives the words alone. `succeed`, `fail`, `setState` and `announce` stay for the button states.
 - Confirm: `sgMessages.confirm({ key, vars })` returns a promise that resolves `true` only when the person picks the action. For a form that posts, `_includes/confirm-dialog.html` renders the dialog, and a button with `data-confirm-open="{id}"` opens it.
 - Field errors: `sgFieldErrors.show(form, { fieldName: key })` from `public/js/field-errors.js` sets the text, `aria-invalid`, `aria-describedby`, the summary and focus. A value can be `{ key, vars }`. `sgFieldErrors.clear(form)` removes them.
 
-These live in ScanGov/components, with a working demo of each in `public/templates/` (alerts, toasts, confirm, fields). Sites get them as they move to the catalog (`docs/plans/messages.md`). Until a site has them, use `sgActions` and the markup below. Don't make a local copy of a helper.
+These live in ScanGov/components, with a working demo of each in `public/templates/` (alerts, toasts, confirm, fields). Sites get them as they move to the catalog (`docs/plans/messages.md`). Until a site has them, use `sgActions`, and use the markup below. Don't make a local copy of a helper.
 
 ---
 
@@ -214,18 +214,29 @@ Every message meets Web Content Accessibility Guidelines (WCAG) 2.2 AA in light 
 The message lint blocks a deploy. It runs on every pull request and on every push to `main`, and the deploy job waits for it.
 
 - `content-lint/check-messages.js` in ScanGov/components checks two things:
-  - The catalog: each entry follows the Words rules, has a known `type` and `severity`, and uses only known placeholders.
-  - The code (`.js`, `.mjs`, `.html`, `.njk`): `alert(`, `confirm(`, `prompt(`, `spinner-border`, `fa-spinner`, `fa-spin` on any icon but `fa-compact-disc`, message markup built outside the helpers, `role="alert"` on a callout, keys missing from the catalog, and message text read from `location`, `URLSearchParams` or `req.query`.
-- It scans the whole repo every run, not only the changed files.
-- Sites call the shared workflow `message-lint.yml` from components, pinned to a tag. A change to the linter ships by bumping the tag in each repo.
-- my.scangov.com runs `npm run lint:messages` before `arc deploy`, so a failure stops the deploy.
-- `message-lint` is a required check on `main` in every repo.
-- `message-lint-baseline.json` lists the old problems in a repo that still need a fix. Never add a line to it. Fix the problem instead. When you fix one, remove its line. When the file is empty, delete it.
+  - The catalog, when the repo has its own copy: each entry follows the Words rules (banned words, 20 words per sentence at most, no `!`, no emoji, sentence case, a period at the end, a reading grade of 6 or lower across all messages), has a known `type`, `severity` and outcome, uses only known placeholders, and has `sites` and a `trigger`. A `confirm` has a title and an action label that names the action.
+  - The code (`.js`, `.mjs`, `.html`, `.njk`), rule by rule:
+    - `native-popup`: `alert(`, `confirm(` or `prompt(`.
+    - `spinner`: `spinner-border`, `fa-spinner`, or `fa-spin` on any icon but `fa-compact-disc`.
+    - `hand-built`: message markup built outside the helpers (`alert-danger`, `alert-warning`, `alert-success`, a color picked in code, or `alert-info` with a live role).
+    - `callout-role`: `role="alert"` on a callout.
+    - `unknown-key`: a message key that is not in the catalog.
+    - `url-message`: a message read from or put in the URL (`req.query`, `URLSearchParams`, `?error=` and the like).
+    - `raw-error`: `err.message`, `data.error` and the like shown to people.
+    - `words-copy`: the words in `action-buttons.js` differ from the catalog.
+- It scans the whole repo every run, not only the changed files. It skips the helpers and the components demo pages, because they build message markup on purpose.
+- Each site's deploy workflow has a `message-lint` job that calls `ScanGov/components/.github/workflows/message-lint.yml@message-lint-v1`, and the deploy job `needs` it. Sites that deploy only on push (data, scangov) also run it on pull requests from their own `message-lint.yml`. The tag pins the workflow and the checker, so a change ships by tagging a new version and bumping the tag in each repo.
+- components runs the same check, plus `scripts/build-messages.js --check`, in its own `check.yml`.
+- my.scangov.com keeps a copy at `scripts/check-messages.cjs` (`check-sync` keeps it the same). Its two deploy scripts, `deploy:staging` and `deploy:production`, run `npm run lint:messages` first, so a failure stops `arc deploy`.
+- `message-lint / check` is a required check on `main` in every repo.
+- `message-lint-baseline.json` lists the old problems in a repo that still need a fix. Never add to it: `--init-baseline` refuses when the file exists. Fix the problem instead. A fixed problem still on the list fails the check too, so run `--prune-baseline` to take it off. When you fix the last one, that deletes the file.
+- A real false positive: put `// message-lint-ignore: <why>` on that line. A bare `message-lint-ignore` with no reason fails.
 
 Run it locally before you push:
 
 ```
 node ../components/content-lint/check-messages.js
+node ../components/content-lint/check-messages.js --prune-baseline
 ```
 
 ---
