@@ -80,7 +80,7 @@ Never show a raw error from code, an API, a server or the browser (`err.message`
 - One file, `_data/messages.json` in ScanGov/components, copied to each site like `scangov.css`: `_data/messages.json` on Eleventy sites, `src/shared/messages.json` on my.scangov.com. Edit it in components first, run `node scripts/build-messages.js` to rebuild `public/js/messages.js`, then sync. `check-sync` flags a copy that differs.
 - Key: `{area}.{action}.{outcome}`, for example `copy.link.done`, `settings.readingLevel.failed`, `urls.add.invalid`, `site.remove.confirm`.
 - Outcomes: `done`, `failed`, `invalid`, `empty`, `busy`, `confirm`, `notice`.
-- Placeholders: `{domain}`, `{email}`, `{count}`, `{file}`, `{format}`, `{list}`, `{term}`, `{topic}`, `{section}`, `{slug}`, `{total}`. Domains and emails render inside `<code>`. Need a new placeholder? Add it in components and the linter.
+- Placeholders: `{domain}`, `{email}`, `{count}`, `{file}`, `{format}`, `{list}`, `{term}`, `{topic}`, `{section}`, `{slug}`, `{total}`, `{filter}`. Domains and emails render inside `<code>`. Need a new placeholder? Add it in components and the linter.
 - `trigger` says in plain words when the message shows, so the catalog is also the list of every message for review.
 - `client: true` puts the entry in the small browser file, so only the messages the browser needs are sent.
 - Scan statuses stay in `status.json`. A scan `state` message reads from there.
