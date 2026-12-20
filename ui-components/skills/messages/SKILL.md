@@ -57,7 +57,7 @@ One icon per severity. Always `aria-hidden="true"`. Never an emoji. Never a play
 
 Every spinner is the compact disc (CD) icon, `fa-solid fa-compact-disc fa-spin`: in a busy button, a progress alert, or a region that is loading. Never `spinner-border`, `fa-spinner`, or any other icon with `fa-spin`. A spinner on its own sits in `role="status"` with a visually hidden label ("Loading..."); one in a button or an alert is `aria-hidden`, because the label or the words say what is happening.
 
-The one exception: a scan `state` message built from `status.json` keeps its status icon (redirect, blocked), because it names a specific state.
+The one exception: a scan `state` message built from `status.json` keeps its status icon (redirect, blocked), because it names a specific state. Its color and icon come from `scanStates` in the catalog, and the scan state helpers below build it.
 
 Use `btn-danger` only on the action button inside a `confirm`.
 
@@ -83,7 +83,7 @@ Never show a raw error from code, an API, a server or the browser (`err.message`
 - Placeholders: `{domain}`, `{email}`, `{count}`, `{file}`, `{format}`, `{list}`, `{term}`, `{topic}`, `{section}`, `{slug}`, `{total}`, `{filter}`. Domains and emails render inside `<code>`. Need a new placeholder? Add it in components and the linter.
 - `trigger` says in plain words when the message shows, so the catalog is also the list of every message for review.
 - `client: true` puts the entry in the small browser file, so only the messages the browser needs are sent.
-- Scan statuses stay in `status.json`. A scan `state` message reads from there.
+- Scan statuses stay in `status.json`. A scan `state` message reads its words from there, and its color and icon from `scanStates` in `messages.json`, keyed by a `status.json` type (`active`, `redirect`, `inaccessible`) or a my.scangov.com scan state kind (`failed`, `redirected`, `scanning`...).
 
 ```json
 "urls.add.invalid": {
@@ -104,6 +104,10 @@ Build messages with these, never by hand-writing alert or toast markup. Each one
 - Nunjucks: `{% set msgKey = "search.results.empty" %}{% set msgVars = { term: q } %}{% include "message.html" %}`. Also takes `msgClass`, `msgId`, `msgLive` and `msgAction`. Needs `message-words.html`.
 - my.scangov.com server: `message(key, vars)` from `src/shared/message.mjs` returns the HTML.
 - Browser: load `public/js/messages.js` before `action-buttons.js`. `sgActions.say(key, vars, button)` shows an `instant` or a `toast`, as the entry says. `sgMessages.render(key, vars, { className, id, live })` builds a page, state, empty, or progress alert; the caller places it and focuses it when it is an error. `sgMessages.text(key, vars)` gives the words alone. `succeed`, `fail`, `setState` and `announce` stay for the button states.
+- Scan states, whose words come from `status.json`: the box keeps its status icon and has no live role.
+  - Nunjucks: set `scanKind`, and optionally `scanTone`, `scanHeading`, `scanHeadingClass`, `scanBody`, `scanId` and `scanClass`, then `{% include "scan-state.html" %}`.
+  - Browser: `sgMessages.scanState({ kind, tone, heading, headingClass, body, id, className })`. `heading` is text or a Node, `body` a Node.
+  - my.scangov.com server: `scanState({ kind, tone, heading, headingClass, body, id, className })` from `src/shared/message.mjs`. It calls `scanstatealert.mjs`, a copy of `scripts/scan-state-alert.mjs` in components.
 - Confirm: `sgMessages.confirm({ key, vars })` returns a promise that resolves `true` only when the person picks the action. For a form that posts, `_includes/confirm-dialog.html` renders the dialog, and a button with `data-confirm-open="{id}"` opens it.
 - Field errors: `sgFieldErrors.show(form, { fieldName: key })` from `public/js/field-errors.js` sets the text, `aria-invalid`, `aria-describedby`, the summary and focus. A value can be `{ key, vars }`. `sgFieldErrors.clear(form)` removes them.
 
