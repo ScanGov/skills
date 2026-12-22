@@ -111,7 +111,7 @@ Build messages with these, never by hand-writing alert or toast markup. Each one
 - Confirm: `sgMessages.confirm({ key, vars })` returns a promise that resolves `true` only when the person picks the action. For a form that posts, `_includes/confirm-dialog.html` renders the dialog, and a button with `data-confirm-open="{id}"` opens it.
 - Field errors: `sgFieldErrors.show(form, { fieldName: key })` from `public/js/field-errors.js` sets the text, `aria-invalid`, `aria-describedby`, the summary and focus. A value can be `{ key, vars }`. `sgFieldErrors.clear(form)` removes them.
 
-These live in ScanGov/components, with a working demo of each in `public/templates/` (alerts, toasts, confirm, fields). Sites get them as they move to the catalog (`docs/plans/messages.md`). Until a site has them, use `sgActions`, and use the markup below. Don't make a local copy of a helper.
+These live in ScanGov/components, with a working demo of each in `public/templates/` (alerts, toasts, confirm, fields). A site gets a helper synced from components when it first needs one. Until a site has them, use `sgActions`, and use the markup below. Don't make a local copy of a helper.
 
 ---
 
