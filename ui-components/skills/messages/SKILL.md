@@ -18,7 +18,7 @@ Every message is exactly one of these.
 | Type | Use when | Looks like | Screen reader | Lifetime |
 |---|---|---|---|---|
 | `instant` | A quick action on the page worked (copy, download, quick save) | A check in the button | `role="status"` live region | 2 seconds |
-| `toast` | A quick action failed, or a long action ended while the person stayed on the page | Toast, bottom center | `role="status"` for success, `role="alert"` for failure | Success: 6 seconds. Failure: stays until closed |
+| `toast` | A quick action failed, or a long action ended while the person stayed on the page | Toast, bottom center | `role="status"` for success, `role="alert"` for failure | Stays until closed |
 | `field` | One form field is wrong or empty | Text under the field and a red border | `aria-invalid="true"` and `aria-describedby` on the field; focus moves to the first bad field | Until fixed |
 | `summary` | A form has two or more field errors | An alert above the form that lists each error and links to its field | Focus moves to it | Until fixed |
 | `page` | The result of a form post that reloaded the page, or a sign-in or account outcome | An alert at the top of `main` | Error: `role="alert"` and focus moves to it. Success: `role="status"` | Until the next page |
@@ -207,7 +207,7 @@ Every message meets Web Content Accessibility Guidelines (WCAG) 2.2 AA in light 
 
 - Screen readers announce status messages without focus moving (4.1.3). Errors name the problem in text, not only in color (3.3.1), and say how to fix it (3.3.3).
 - Move focus only for `summary`, an error `page` message and `confirm`. Never for `instant`, a success `toast` or `progress`.
-- A toast never covers the focused element (2.4.11). A failure toast stays until the person closes it, and its close button is at least 24 by 24 pixels.
+- A toast never covers the focused element (2.4.11). Every toast stays until the person closes it (2.2.3), and its close button is at least 44 by 44 pixels (2.5.5).
 - One live region per page for `announce`. Don't send two announcements in the same second.
 - Run axe-core with wcag2a, wcag2aa, wcag21a, wcag21aa, and wcag22aa on every state that shows a message. Zero violations.
 
