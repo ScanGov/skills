@@ -42,7 +42,7 @@ Reference for writing and reviewing prose, headings, and UI copy across ScanGov 
 
 ## Inclusive and neutral language
 
-**No government-specific references** in any copy unless the content is specifically about government (e.g., a `.gov` domain check, a government-organization schema check, the government rankings). This covers descriptions, headings, news posts, feature and tool copy, and calls to action. ScanGov serves any organization, so don't name an audience or a type of organization to describe who uses a feature:
+**No government-specific references** in any copy unless the person asking for the copy asks for them. Do not decide on your own that a page is about government; a `.gov` domain check, a government-organization schema check or the government rankings still use neutral wording unless asked. This covers descriptions, headings, news posts, feature and tool copy, and calls to action. ScanGov serves any organization, so don't name an audience or a type of organization to describe who uses a feature:
 - "citizens" → "users"
 - "government services" → "services"
 - "government records" → "data" or "confidential data"
@@ -50,6 +50,8 @@ Reference for writing and reviewing prose, headings, and UI copy across ScanGov 
 - "government websites" → "websites"
 
 If the feature is about comparing groups (rankings), name the groups as data ("federal, state, and county sites"), not as the reader.
+
+A tool or feature that uses the government list (rankings, compare, profiles) still says "websites" or "sites" in its title, description, card text, headings and info box, never "government websites". Name the groups only where they are data, such as an FAQ on which sites are covered. Check this every time, because the content linter only warns on "government websites".
 
 **Singular "they."** Don't default to "he" or "she," and don't force "he/she."
 
