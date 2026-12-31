@@ -57,6 +57,12 @@ A tool or feature that uses the government list (rankings, compare, profiles) st
 
 **No ableist idioms.** Avoid language that treats disability as a metaphor for something negative ("blind to," "crazy," "lame"). This matters more here than most places — ScanGov's own product is accessibility auditing.
 
+**No sight words for knowing or sharing.** Don't use "visible," "visibility," "see," "view," "at a glance," or "eye-opening" to mean know, understand, or share. Not everyone sees. Name what the reader does or gets instead.
+- ~~"Make your progress visible"~~ → "Share your progress"
+- ~~"See your digital experience at a glance"~~ → "Understand your digital experience"
+- ~~"Get visibility into issues"~~ → "Know which issues you have"
+- Literal uses are fine, such as "visible focus," "visible label," or what a chart or screen shows.
+
 ---
 
 ## Structure
