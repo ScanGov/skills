@@ -44,7 +44,7 @@ There is no `job` field — it was removed (along with its `<p class="lead mb-4"
 A feature's `description` (features listing) and a news post's frontmatter `description` should say what the reader or their site's visitors get out of the feature — not name the UI mechanism that delivers it. "Status badges," "a status guide," "one-click," and similar interface details belong in the body copy or `items`, not the lead.
 
 - Weak (names the UI): "Broken link tracking gets simpler status badges and a status guide explaining what each one means."
-- Strong (names the benefit): "Spot broken links on your site at a glance, so you can fix them before your visitors run into them."
+- Strong (names the benefit): "Find broken links on your site, so you can fix them before your visitors run into them."
 
 Also check `_data/features.json` for a theme word before reusing it in a new `description` — a second feature claiming the same word (e.g., "trust") reads as filler, not a fresh reason to care.
 
